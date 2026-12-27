@@ -1,0 +1,6 @@
+const test=require('node:test');const assert=require('node:assert/strict');const T=require('./core.js');
+test('attendance computes consecutive present classes',()=>{assert.deepEqual(T.attendance(28,40,75),{percent:70,absent:12,needed:8});assert.equal(T.attendance(10,10,100).needed,0);assert.equal(T.attendance(9,10,100).needed,null);assert.throws(()=>T.attendance(11,10,75));assert.throws(()=>T.attendance('',10,75));});
+test('typing distance, accuracy, and speed',()=>{assert.deepEqual(T.typing('hello','hello',60),{grossWpm:1,errors:0,accuracy:100});assert.equal(T.typing('hello','helo',60).errors,1);assert.equal(T.typing('abc','',60).accuracy,0);assert.throws(()=>T.typing('abc','abc',0));});
+test('marks uses weighted total',()=>{const r=T.marks([{name:'A',score:40,max:50},{name:'B',score:60,max:100}]);assert.equal(r.obtained,100);assert.equal(r.total,150);assert.equal(r.percent,100*100/150);assert.throws(()=>T.marks([{name:'A',score:51,max:50}]));assert.throws(()=>T.marks([]));});
+test('CSV escapes quotes and guards formulas',()=>{assert.equal(T.csv([['=2+2','A,B','a"b',5]]),'"\'=2+2","A,B","a""b","5"');});
+test('quiz validates options and answer indexes',()=>{assert.equal(T.quiz([{question:'Q',options:['A','B'],answer:1}]).length,1);assert.throws(()=>T.quiz([{question:'Q',options:['A','B'],answer:2}]));assert.throws(()=>T.quiz([]));});
